@@ -18,7 +18,7 @@ function cleanProduct(p,index=0){
     affiliateUrl:String(p.affiliateUrl).trim(), featured:p.featured===true
   };
 }
-function loadProducts(){const raw=readJson(KEY,seed);return Array.isArray(raw)?raw.map(cleanProduct).filter(Boolean):seed}
+function loadProducts(){const raw=readJson(KEY,seed);const saved=Array.isArray(raw)?raw.map(cleanProduct).filter(Boolean):[];for(const item of seed){if(!saved.some(p=>p.id===item.id))saved.unshift(item)}return saved}
 let products=loadProducts();
 function money(v){return Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
