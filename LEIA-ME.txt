@@ -1,28 +1,47 @@
-VITRINE LIVRE — VERSÃO 2
+VITRINE LIVRE — VERSÃO PUBLICADA
+
+SITE
+https://vitrina-livre.pages.dev
+
+REPOSITÓRIO
+https://github.com/geovanesouel999-hub/Vitrina_livre
 
 O QUE ESTÁ IMPLEMENTADO
 - Site responsivo em HTML/CSS/JavaScript puro.
 - Categorias, busca e ordenação.
-- Painel administrativo local para cadastrar, editar e excluir produtos.
-- Validação de URL HTTPS.
-- Backup/importação JSON e exportação CSV de cliques.
-- Contagem de cliques no navegador local.
-- Aviso de afiliados, privacidade e termos iniciais.
+- Painel de gestão local para cadastrar, editar e excluir produtos neste navegador.
+- Validação de links HTTPS e identificação rel="sponsored nofollow".
+- Backup/importação JSON e exportação CSV de cliques locais.
+- Página de acesso a programas oficiais de afiliados: Amazon, Mercado Livre, Shopee, Influenciador Magalu e Hotmart.
+- SEO básico: canonical, Open Graph, robots.txt e sitemap.xml.
+- Layout sem carregamento de fontes externas.
+- Páginas iniciais de privacidade e termos, identificadas como textos que ainda precisam de revisão e dados do responsável.
 
 LIMITAÇÕES IMPORTANTES
-- O painel é local e não tem senha/servidor. Não o trate como painel seguro para uso público.
-- Produtos e cliques ficam apenas no navegador em que foram cadastrados.
+- O painel de gestão é LOCAL: não possui autenticação nem servidor. Produtos e cliques não são compartilhados com outros visitantes ou dispositivos.
+- Não existe backend, banco de dados, login, sincronização ou integração automática com marketplaces.
+- Não foram cadastrados produtos ou links de afiliado, pois isso exige aprovação nas plataformas e links individuais reais.
 - Clique não é venda nem comissão. Confirme conversões nos painéis oficiais.
-- Não há integração de API, importação automática de ofertas, checkout, banco de dados ou login.
-- Não há produtos de exemplo publicados para evitar inventar preços, disponibilidade ou links.
-- O site não garante renda.
+- Não há garantia de renda.
+- A política de privacidade e os termos ainda precisam dos dados de identificação e contato do responsável e de revisão jurídica/LGPD antes da operação comercial.
+- Não insira chaves secretas, senhas ou dados pessoais no painel local.
 
-PARA COMEÇAR
-1. Abra index.html no navegador.
-2. Clique em Painel admin.
-3. Cadastre produto real, preço conferido e link HTTPS oficial de afiliado.
-4. Teste o link e revise a página de destino.
-5. Exporte backup JSON regularmente.
+PROGRAMAS DE AFILIADOS
+Consulte programas-afiliados.html. Faça o cadastro diretamente nos sites oficiais, aceite os termos aplicáveis e gere seus próprios links. A Vitrine Livre não está automaticamente aprovada nem representa essas empresas.
 
-PRÓXIMO PASSO PARA LANÇAMENTO
-Escolher os programas de afiliados e obter aprovação; depois, configurar as credenciais/API de cada parceiro e um backend seguro. Nunca coloque chaves secretas de API no JavaScript público.
+COMO ADICIONAR PRODUTOS NESTA VERSÃO
+1. Abra o site no navegador.
+2. Clique em Gestão local.
+3. Cadastre nome, categoria, preço confirmado, descrição e link HTTPS de afiliado aprovado.
+4. Confira o produto e o destino do link.
+5. Exporte um backup JSON regularmente.
+
+PRÓXIMOS PASSOS PARA OPERAÇÃO REAL
+1. Aprovar a conta nos programas de afiliados escolhidos.
+2. Completar identificação e canal de contato nas páginas legais.
+3. Definir uma solução de backend com autenticação para publicar catálogo compartilhado.
+4. Verificar custos/limites da conta Cloudflare antes de ativar recursos com cobrança por uso.
+5. Configurar domínio próprio, se desejado, e monitorar disponibilidade, acessibilidade e conversões.
+
+IMPORTANTE SOBRE CUSTOS
+A versão estática publicada não requer servidor próprio nem banco de dados. Recursos adicionais da Cloudflare podem ter limites e cobrança conforme o plano e o consumo; não foram ativados nesta etapa.
