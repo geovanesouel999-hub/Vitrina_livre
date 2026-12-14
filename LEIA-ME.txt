@@ -1,0 +1,28 @@
+VITRINE LIVRE — VERSÃO 2
+
+O QUE ESTÁ IMPLEMENTADO
+- Site responsivo em HTML/CSS/JavaScript puro.
+- Categorias, busca e ordenação.
+- Painel administrativo local para cadastrar, editar e excluir produtos.
+- Validação de URL HTTPS.
+- Backup/importação JSON e exportação CSV de cliques.
+- Contagem de cliques no navegador local.
+- Aviso de afiliados, privacidade e termos iniciais.
+
+LIMITAÇÕES IMPORTANTES
+- O painel é local e não tem senha/servidor. Não o trate como painel seguro para uso público.
+- Produtos e cliques ficam apenas no navegador em que foram cadastrados.
+- Clique não é venda nem comissão. Confirme conversões nos painéis oficiais.
+- Não há integração de API, importação automática de ofertas, checkout, banco de dados ou login.
+- Não há produtos de exemplo publicados para evitar inventar preços, disponibilidade ou links.
+- O site não garante renda.
+
+PARA COMEÇAR
+1. Abra index.html no navegador.
+2. Clique em Painel admin.
+3. Cadastre produto real, preço conferido e link HTTPS oficial de afiliado.
+4. Teste o link e revise a página de destino.
+5. Exporte backup JSON regularmente.
+
+PRÓXIMO PASSO PARA LANÇAMENTO
+Escolher os programas de afiliados e obter aprovação; depois, configurar as credenciais/API de cada parceiro e um backend seguro. Nunca coloque chaves secretas de API no JavaScript público.
