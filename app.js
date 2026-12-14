@@ -3,7 +3,7 @@ const KEY='vitrine_livre_products_v2', CLICKS='vitrine_livre_clicks_v2';
 const CATEGORIES=['Tecnologia','Casa','Moda','Beleza','Esportes','Cursos','Games','Outros'];
 const $=s=>document.querySelector(s);
 let category='Todos';
-const seed=[];
+const seed=[{id:'ml-relogio-obsidian-001',name:'Relógio Masculino Árabe Preto Fosco Obsidian',category:'Moda',price:43.47,image:'https://http2.mlstatic.com/D_NQ_NP_638681-MLB120880311831_112026-P.webp',description:'Relógio masculino preto fosco anunciado no Mercado Livre. Preço consultado em 13/12/2026; confirme valor e disponibilidade na loja.',affiliateUrl:'https://meli.la/2qQx67E',featured:true}];
 function readJson(key,fallback){try{const value=JSON.parse(localStorage.getItem(key));return value??fallback}catch{return fallback}}
 function validUrl(value){try{return new URL(String(value)).protocol==='https:'}catch{return false}}
 function cleanProduct(p,index=0){
@@ -13,7 +13,7 @@ function cleanProduct(p,index=0){
     id:String(p.id||('p-'+Date.now()+'-'+index+'-'+Math.random().toString(36).slice(2,7))).slice(0,100),
     name:p.name.trim().slice(0,100), category:p.category,
     price:Number.isFinite(price)&&price>=0?price:0,
-    image:typeof p.image==='string'?p.image.slice(0,8):'',
+    image:typeof p.image==='string'&&validUrl(p.image)?p.image:'',
     description:typeof p.description==='string'?p.description.trim().slice(0,180):'',
     affiliateUrl:String(p.affiliateUrl).trim(), featured:p.featured===true
   };
@@ -32,7 +32,7 @@ function render(){
  if(order==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
  if(order==='featured')list.sort((a,b)=>Number(b.featured)-Number(a.featured));
  $('#count').textContent=`${list.length} ${list.length===1?'produto':'produtos'}`;
- $('#grid').innerHTML=list.map(p=>`<article class="product"><div class="visual" aria-hidden="true">${esc(p.image||'✦')}</div><div class="body"><span class="tag">${esc(p.category)}</span><h3>${esc(p.name)}</h3><p class="desc">${esc(p.description||'Confira os detalhes diretamente na loja.')}</p><div class="price">${p.price>0?money(p.price):'Consulte o preço'} <small>na loja</small></div>${validUrl(p.affiliateUrl)?`<a class="buy" href="${esc(p.affiliateUrl)}" target="_blank" rel="sponsored nofollow noopener" data-id="${esc(p.id)}">Ver na loja →</a>`:'<span class="buy" aria-disabled="true">Link indisponível</span>'}</div></article>`).join('');
+ $('#grid').innerHTML=list.map(p=>`<article class="product"><div class="visual" aria-hidden="true">${p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.name)+'" loading="lazy" referrerpolicy="no-referrer">':'✦'}</div><div class="body"><span class="tag">${esc(p.category)}</span><h3>${esc(p.name)}</h3><p class="desc">${esc(p.description||'Confira os detalhes diretamente na loja.')}</p><div class="price">${p.price>0?money(p.price):'Consulte o preço'} <small>na loja</small></div>${validUrl(p.affiliateUrl)?`<a class="buy" href="${esc(p.affiliateUrl)}" target="_blank" rel="sponsored nofollow noopener" data-id="${esc(p.id)}">Ver na loja →</a>`:'<span class="buy" aria-disabled="true">Link indisponível</span>'}</div></article>`).join('');
  $('#empty').classList.toggle('hidden',list.length>0);
 }
 function clicks(){const value=readJson(CLICKS,[]);return Array.isArray(value)?value.filter(x=>x&&typeof x.id==='string'&&typeof x.at==='string'):[]}
