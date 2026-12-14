@@ -3,7 +3,7 @@ const KEY='vitrine_livre_products_v2', CLICKS='vitrine_livre_clicks_v2';
 const CATEGORIES=['Tecnologia','Casa','Moda','Beleza','Esportes','Cursos','Games','Outros'];
 const $=s=>document.querySelector(s);
 let category='Todos';
-const seed=[{id:'ml-relogio-obsidian-001',name:'Relógio Masculino Árabe Preto Fosco Obsidian',category:'Moda',price:43.47,image:'https://http2.mlstatic.com/D_NQ_NP_638681-MLB120880311831_112026-P.webp',description:'Relógio masculino preto fosco anunciado no Mercado Livre. Preço consultado em 13/12/2026; confirme valor e disponibilidade na loja.',affiliateUrl:'https://meli.la/2qQx67E',featured:true}];
+const seed=[{id:'ml-relogio-obsidian-001',name:'Relógio Masculino Árabe Preto Fosco Obsidian',category:'Moda',price:43.47,image:'https://http2.mlstatic.com/D_NQ_NP_638681-MLB120880311831_112026-P.webp',description:'Relógio masculino preto fosco anunciado no Mercado Livre. Preço consultado em 13/12/2026; confirme valor e disponibilidade na loja.',affiliateUrl:'https://meli.la/2qQx67E',featured:true},{id:'ml-limpador-vapor-2500w-001',name:'Limpador a Vapor 2500W Portátil Vaporizador para Case Branco',category:'Casa',price:229.80,image:'',description:'Limpador a vapor portátil de 2500W, na cor branca. Preço exibido na página de divulgação em 13/12/2026; confirme valor, voltagem, características e disponibilidade na loja.',affiliateUrl:'https://meli.la/2kSAqBj',featured:true}];
 function readJson(key,fallback){try{const value=JSON.parse(localStorage.getItem(key));return value??fallback}catch{return fallback}}
 function validUrl(value){try{return new URL(String(value)).protocol==='https:'}catch{return false}}
 function cleanProduct(p,index=0){
