@@ -4,3 +4,5 @@ dialog{border:0;border-radius:14px;padding:0;width:min(760px,calc(100% - 24px));
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
 .visual img{display:block;width:100%;height:100%;object-fit:contain;max-height:240px}
+
+#bulkLinks{display:block;width:100%;min-height:150px;padding:12px;border:1px solid var(--line);border-radius:8px;font:13px/1.5 ui-monospace,monospace;resize:vertical;color:var(--ink);background:#fff;margin-top:7px}#bulkTab>label{display:block;font-size:12px;color:var(--muted);font-weight:600}#bulkResults{max-height:300px;overflow:auto;margin:12px 0}#bulkResults .admin-row{align-items:flex-start;overflow-wrap:anywhere}#bulkResults .admin-row>span{font-size:11px;color:var(--muted);white-space:nowrap}
