@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vitrina-livre.pages.dev/sitemap.xml
