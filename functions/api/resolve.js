@@ -1,12 +1,11 @@
 const ALLOWED = new Set(["meli.la","mercadolivre.com.br","www.mercadolivre.com.br","produto.mercadolivre.com.br"]);
 const json = (data, status=200) => new Response(JSON.stringify(data), {status, headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});
-function meta(html, key, attr="property") {
-  const escaped=key.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-  const patterns=[
-    new RegExp('<meta[^>]+(?:'+attr+'|name)=["\\']'+escaped+'["\\'][^>]+content=["\\']([^"\\']*)["\\']','i'),
-    new RegExp('<meta[^>]+content=["\\']([^"\\']*)["\\'][^>]+(?:'+attr+'|name)=["\\']'+escaped+'["\\']','i')
-  ];
-  for(const p of patterns){const m=html.match(p);if(m)return decode(m[1]);}
+function meta(html, key) {
+  for(const tag of html.matchAll(/<meta\\b[^>]*>/gi)){
+    const attrs={};
+    for(const m of tag[0].matchAll(/([\\w:-]+)\\s*=\\s*(?:"([^"]*)"|'([^']*)')/g))attrs[m[1].toLowerCase()]=m[2]??m[3]??"";
+    if((attrs.property||attrs.name||"").toLowerCase()===key.toLowerCase()&&attrs.content)return decode(attrs.content);
+  }
   return "";
 }
 function decode(s){return String(s||"").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(Number(n))).trim();}
