@@ -97,3 +97,56 @@ document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{document.querySelec
 $('#search').oninput=render;$('#sort').onchange=render;$('#clearSearch').onclick=()=>{$('#search').value='';render()};
 $('#menuBtn').onclick=()=>{const open=$('#nav').classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',String(open));$('#menuBtn').setAttribute('aria-label',open?'Fechar menu':'Abrir menu')};
 $('#year').textContent=new Date().getFullYear();render();renderAdmin();
+
+
+let pendingBulk=[];
+function bulkMessage(message){$('#bulkStatus').textContent=message}
+function bulkRender(){
+ const root=$('#bulkResults');
+ root.innerHTML=pendingBulk.map((p,i)=>'<div class="admin-row"><div class="grow"><b>'+esc(p.name||'Produto não identificado')+'</b><small>'+esc(p.category||'')+' · '+(p.price>0?money(p.price):'Preço não identificado')+' · '+(p.image?'imagem encontrada':'sem imagem')+' · '+(p.needsReview?'revisar':'dados encontrados')+'</small><small>'+esc(p.affiliateUrl)+'</small></div><span>'+(p.duplicate?'Duplicado':p.error?'Falhou':'Pronto')+'</span></div>').join('');
+ const count=pendingBulk.filter(p=>p.ok&&!p.duplicate).length;
+ $('#importBulk').disabled=count===0;
+ $('#importBulk').textContent='Adicionar '+count+' produto(s) identificados';
+}
+$('#analyzeBulk').addEventListener('click',async()=>{
+ const urls=[...new Set($('#bulkLinks').value.split(/\s+/).map(x=>x.trim()).filter(Boolean))];
+ if(!urls.length){bulkMessage('Cole pelo menos um link.');return}
+ if(urls.length>20){bulkMessage('Limite de 20 links por análise. Divida em lotes.');return}
+ pendingBulk=[];$('#analyzeBulk').disabled=true;$('#importBulk').disabled=true;
+ let done=0;
+ for(const url of urls){
+  const duplicate=products.some(p=>p.affiliateUrl===url);
+  if(duplicate){pendingBulk.push({affiliateUrl:url,duplicate:true});done++;bulkMessage('Analisando '+done+' de '+urls.length+'...');bulkRender();continue}
+  try{
+   const response=await fetch('/api/resolve',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url})});
+   const data=await response.json();
+   pendingBulk.push({...data,affiliateUrl:url,duplicate:false,ok:data.ok===true});
+  }catch{pendingBulk.push({affiliateUrl:url,error:'Não foi possível consultar o serviço.',ok:false})}
+  done++;bulkMessage('Analisando '+done+' de '+urls.length+' links...');bulkRender();
+ }
+ $('#analyzeBulk').disabled=false;
+ const found=pendingBulk.filter(p=>p.ok&&!p.duplicate).length;
+ const duplicates=pendingBulk.filter(p=>p.duplicate).length;
+ const failed=pendingBulk.filter(p=>!p.ok&&!p.duplicate).length;
+ bulkMessage('Concluído: '+found+' identificado(s), '+duplicates+' duplicado(s), '+failed+' sem identificação.');
+ bulkRender();
+});
+$('#importBulk').addEventListener('click',()=>{
+ const additions=pendingBulk.filter(p=>p.ok&&!p.duplicate).map((p,i)=>({
+  id:'ml-bulk-'+Date.now()+'-'+i+'-'+Math.random().toString(36).slice(2,7),
+  name:p.title,category:CATEGORIES.includes(p.category)?p.category:'Outros',
+  price:p.price>0?p.price:0,image:p.image||'',
+  description:(p.price>0?'Preço observado na análise; ':'Preço não identificado; confirme na loja. ')+(p.needsReview?'Confira imagem e informações na página do vendedor.':'Confira disponibilidade e condições na loja.'),
+  affiliateUrl:p.affiliateUrl,featured:false
+ }));
+ const fresh=additions.filter(p=>!products.some(old=>old.affiliateUrl===p.affiliateUrl));
+ if(!fresh.length){bulkMessage('Nenhum produto novo para adicionar.');return}
+ products=[...fresh,...products];
+ if(save()){
+  bulkMessage(fresh.length+' produto(s) adicionado(s) neste navegador.');
+  pendingBulk=[];bulkRender();$('#bulkLinks').value='';
+  toast(fresh.length+' produto(s) importado(s).');
+ }
+});
+$('#clearBulk').addEventListener('click',()=>{$('#bulkLinks').value='';pendingBulk=[];bulkRender();bulkMessage('')});
+
